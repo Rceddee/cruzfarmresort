@@ -86,24 +86,25 @@ export default function AdminPage() {
 
       // Send status email
       const booking = bookings.find(b => b.ref === ref);
+      const isApproved = status === 'approved';
+      const templateId = isApproved 
+        ? process.env.NEXT_PUBLIC_EMAILJS_APPROVED_TEMPLATE_ID 
+        : process.env.NEXT_PUBLIC_EMAILJS_DECLINED_TEMPLATE_ID;
+
+      console.log("EmailJS Debug:", {
+        bookingFound: !!booking,
+        serviceId: process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID,
+        templateId,
+        publicKey: process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY,
+        isApproved,
+        status
+      });
+
       if (
         booking &&
         process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID &&
         process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY
       ) {
-        const isApproved = status === 'approved';
-        const templateId = isApproved 
-          ? process.env.NEXT_PUBLIC_EMAILJS_APPROVED_TEMPLATE_ID 
-          : process.env.NEXT_PUBLIC_EMAILJS_DECLINED_TEMPLATE_ID;
-
-        console.log("EmailJS Debug:", {
-          serviceId: process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID,
-          templateId,
-          publicKey: process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY,
-          isApproved,
-          status
-        });
-
         if (templateId) {
           const typeLabel = booking.type === 'day-tour' ? 'Day Tour' : 'Overnight Stay';
           
