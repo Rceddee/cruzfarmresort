@@ -91,15 +91,6 @@ export default function AdminPage() {
         ? process.env.NEXT_PUBLIC_EMAILJS_APPROVED_TEMPLATE_ID 
         : process.env.NEXT_PUBLIC_EMAILJS_DECLINED_TEMPLATE_ID;
 
-      console.log("EmailJS Debug:", {
-        bookingFound: !!booking,
-        serviceId: process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID,
-        templateId,
-        publicKey: process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY,
-        isApproved,
-        status
-      });
-
       if (
         booking &&
         process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID &&
