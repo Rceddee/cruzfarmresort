@@ -1,0 +1,338 @@
+.page {
+  min-height: 100vh;
+  position: relative;
+  padding-top: 100px;
+  padding-bottom: 80px;
+  background: var(--off-white);
+}
+
+.heroBg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+}
+
+.heroBgImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.12;
+}
+
+.heroBgOverlay {
+  position: absolute;
+  inset: 0;
+  background: var(--off-white);
+  opacity: 0.9;
+}
+
+.content {
+  position: relative;
+  z-index: 1;
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.header {
+  margin-bottom: 40px;
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--green-mid);
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin-bottom: 24px;
+  transition: gap 0.2s;
+}
+
+.back:hover { gap: 12px; }
+
+.title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  color: var(--green-primary);
+  margin-bottom: 12px;
+}
+
+.subtitle {
+  color: var(--text-muted);
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+.formCard {
+  background: white;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+  border: 1px solid rgba(45, 106, 79, 0.1);
+}
+
+.form {
+  padding: 48px 40px;
+}
+
+.section {
+  margin-bottom: 40px;
+}
+
+.sectionTitle {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.3rem;
+  color: var(--green-primary);
+  margin-bottom: 24px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid rgba(45, 106, 79, 0.1);
+}
+
+.grid2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.fullWidth {
+  grid-column: span 2;
+}
+
+.label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--green-primary);
+}
+
+.input {
+  padding: 14px 16px;
+  border: 2px solid rgba(45, 106, 79, 0.15);
+  border-radius: var(--radius-sm);
+  font-size: 0.95rem;
+  font-family: 'Inter', sans-serif;
+  color: var(--text-dark);
+  background: var(--off-white);
+  transition: border-color 0.2s, box-shadow 0.2s;
+  outline: none;
+  width: 100%;
+}
+
+.input:focus {
+  border-color: var(--green-light);
+  box-shadow: 0 0 0 3px rgba(64, 145, 108, 0.1);
+}
+
+.inputError {
+  border-color: #ef4444 !important;
+  background: #fef2f2 !important;
+}
+
+.inputError:focus {
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.15) !important;
+}
+
+.errorText {
+  color: #ef4444;
+  font-size: 0.8rem;
+  margin-top: 4px;
+  font-weight: 500;
+}
+
+.textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+
+.notice {
+  background: rgba(212, 160, 23, 0.08);
+  border: 1px solid rgba(212, 160, 23, 0.25);
+  border-radius: var(--radius-sm);
+  padding: 16px 20px;
+  font-size: 0.9rem;
+  color: var(--text-dark);
+  margin-bottom: 32px;
+  line-height: 1.6;
+}
+
+.submitBtn {
+  width: 100%;
+  justify-content: center;
+  font-size: 1.05rem;
+  padding: 16px;
+  border-radius: var(--radius-sm);
+}
+
+.submitBtn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Success Page */
+.successPage {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 120px 24px 80px;
+  background: var(--off-white);
+}
+
+.successCard {
+  background: white;
+  border-radius: var(--radius-lg);
+  padding: 60px 48px;
+  max-width: 560px;
+  width: 100%;
+  text-align: center;
+  box-shadow: var(--shadow-lg);
+  border: 1px solid rgba(45, 106, 79, 0.1);
+  animation: fadeUp 0.5s ease forwards;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.successIcon {
+  color: var(--green-light);
+  margin-bottom: 24px;
+}
+
+.successTitle {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.2rem;
+  color: var(--green-primary);
+  margin-bottom: 16px;
+}
+
+.successDesc {
+  color: var(--text-muted);
+  line-height: 1.8;
+  margin-bottom: 32px;
+}
+
+.refBox {
+  background: var(--off-white);
+  border: 2px dashed rgba(45, 106, 79, 0.25);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  margin-bottom: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.refLabel {
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--text-muted);
+}
+
+.refNum {
+  font-family: 'Playfair Display', serif;
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--green-primary);
+  letter-spacing: 2px;
+}
+
+.successNote {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  margin-bottom: 32px;
+}
+
+.successActions {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* Calendar Custom Styles */
+.calendarWrapper {
+  border: 2px solid rgba(45, 106, 79, 0.15);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  background: white;
+  display: flex;
+  justify-content: center;
+  overflow-x: auto;
+}
+
+.calendarError {
+  border-color: #ef4444 !important;
+  background: #fef2f2 !important;
+}
+
+.rdpCustom {
+  --rdp-color-selected: var(--green-primary);
+  --rdp-color-selected-dark: var(--green-dark);
+  --rdp-color-selected-text: #ffffff;
+  --rdp-color-disabled: #d1d5db;
+  --rdp-background-color-disabled: #f3f4f6;
+  margin: 0;
+}
+
+.dateSummary {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.dateBox {
+  background: rgba(45, 106, 79, 0.05);
+  border: 1px solid rgba(45, 106, 79, 0.1);
+  padding: 16px;
+  border-radius: var(--radius-sm);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.dateBoxLabel {
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  letter-spacing: 1px;
+  margin-bottom: 4px;
+}
+
+.dateBoxValue {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--green-primary);
+}
+
+@media (max-width: 900px) {
+  .rdpCustom {
+    --rdp-months-layout: column;
+  }
+}
+
+@media (max-width: 600px) {
+  .form { padding: 32px 24px; }
+  .grid2 { grid-template-columns: 1fr; }
+  .fullWidth { grid-column: span 1; }
+  .successCard { padding: 40px 24px; }
+  .dateSummary { grid-template-columns: 1fr; gap: 8px; }
+}

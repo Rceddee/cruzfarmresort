@@ -1,0 +1,166 @@
+.section {
+  padding: 100px 0;
+  background: white;
+}
+
+.inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+
+/* Image side */
+.imgSide {
+  position: relative;
+  padding-bottom: 40px;
+}
+
+.imgMain {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+}
+
+.mainImg {
+  width: 100%;
+  height: 480px;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+  display: block;
+}
+
+.imgMain:hover .mainImg {
+  transform: scale(1.04);
+}
+
+.imgAccent {
+  position: absolute;
+  bottom: -10px;
+  right: -30px;
+  width: 180px;
+  height: 180px;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 5px solid white;
+  box-shadow: var(--shadow-md);
+}
+
+.accentImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Floating Est. badge */
+.floatBadge {
+  position: absolute;
+  top: 24px;
+  left: -24px;
+  background: var(--green-dark);
+  color: white;
+  border-radius: var(--radius-md);
+  padding: 16px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  box-shadow: var(--shadow-md);
+  border: 1px solid rgba(212, 160, 23, 0.25);
+}
+
+.floatBadgeNum {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--gold-light);
+  font-weight: 600;
+}
+
+.floatBadgeYear {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: white;
+  line-height: 1;
+}
+
+.floatBadgeSub {
+  font-size: 0.68rem;
+  color: rgba(255, 255, 255, 0.55);
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* Text side */
+.textSide {
+  padding-bottom: 40px;
+}
+
+.tag {
+  display: inline-block;
+  background: rgba(45, 106, 79, 0.1);
+  color: var(--green-mid);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 6px 16px;
+  border-radius: 50px;
+  margin-bottom: 16px;
+}
+
+.title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.8rem, 3vw, 2.8rem);
+  color: var(--green-primary);
+  margin-bottom: 20px;
+  line-height: 1.2;
+}
+
+.desc {
+  color: var(--text-muted);
+  line-height: 1.85;
+  margin-bottom: 32px;
+  font-size: 1rem;
+}
+
+.list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 40px;
+}
+
+.listItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  color: var(--text-dark);
+  font-size: 0.95rem;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.checkIcon {
+  color: var(--green-light);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+@media (max-width: 900px) {
+  .inner {
+    grid-template-columns: 1fr;
+    gap: 60px;
+  }
+  .imgAccent {
+    right: 16px;
+    bottom: -10px;
+  }
+  .floatBadge {
+    left: 12px;
+    top: 12px;
+  }
+  .imgSide { padding-bottom: 20px; }
+}
