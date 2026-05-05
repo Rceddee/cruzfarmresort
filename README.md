@@ -1,4 +1,4 @@
-cruzfarmresort-4v3x6qj3i-rceddees-projects.vercel.app
+https://cruzfarmresort.vercel.app
 
 Cruz's Farm Private Resort - Booking System 🌴
 A modern, full-stack resort booking and management system built for **Cruz's Farm Private Resort** located in Angat, Bulacan. This application provides a seamless experience for guests to explore the resort and submit reservation requests, while offering administrators a powerful dashboard to manage bookings in real-time.
