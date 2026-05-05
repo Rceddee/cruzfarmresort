@@ -1,7 +1,7 @@
 'use client';
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { Calendar, User, Phone, Mail, Users, ArrowLeft, CheckCircle, Info } from 'lucide-react';
+import { Calendar, User, Phone, Mail, Users, ArrowLeft, CheckCircle } from 'lucide-react';
 import styles from './booking.module.css';
 import Navbar from '@/components/Navbar';
 import { db } from '@/lib/firebase';
@@ -26,10 +26,10 @@ const schema = z.object({
 type BookingForm = z.infer<typeof schema>;
 
 export default function BookingPage() {
-  const [form, setForm] = useState<BookingForm>({
+  const [form, setForm] = useState({
     name: '', email: '', phone: '',
-    checkIn: '', checkOut: '', guests: 1 as any,
-    type: 'day-tour', notes: ''
+    checkIn: '', checkOut: '', guests: '' as string | number,
+    type: 'day-tour' as 'day-tour' | 'overnight', notes: ''
   });
   const [dateRange, setDateRange] = useState<DateRange | undefined>();
   const [disabledDates, setDisabledDates] = useState<Date[]>([]);
@@ -84,7 +84,7 @@ export default function BookingPage() {
     if (!result.success) {
       const newErrors: Record<string, string> = {};
       result.error.issues.forEach(issue => {
-        if (issue.path[0]) newErrors[issue.path[0]] = issue.message;
+        if (issue.path[0]) newErrors[String(issue.path[0])] = issue.message;
       });
       setErrors(newErrors);
       return;
