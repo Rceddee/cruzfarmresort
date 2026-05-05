@@ -10,7 +10,6 @@ import { z } from 'zod';
 import { DayPicker, DateRange } from 'react-day-picker';
 import 'react-day-picker/dist/style.css';
 import { format, eachDayOfInterval, isBefore, startOfDay } from 'date-fns';
-import emailjs from '@emailjs/browser';
 
 const schema = z.object({
   name: z.string().min(2, 'Name must be at least 2 characters'),
@@ -102,28 +101,6 @@ export default function BookingPage() {
       };
 
       await setDoc(doc(db, 'bookings', ref), newBooking);
-
-      // Send automated email confirmation via EmailJS
-      if (
-        process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID && 
-        process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID && 
-        process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY
-      ) {
-        await emailjs.send(
-          process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID,
-          process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID,
-          {
-            name: newBooking.name,
-            email: newBooking.email,
-            refNum: newBooking.ref,
-            checkIn: newBooking.checkIn,
-            checkOut: newBooking.checkOut,
-            guests: newBooking.guests,
-            type: newBooking.type === 'day-tour' ? 'Day Tour' : 'Overnight Stay',
-          },
-          process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY
-        ).catch(err => console.error('EmailJS failed:', err));
-      }
 
       setRefNum(ref);
       setSubmitted(true);
