@@ -96,6 +96,14 @@ export default function AdminPage() {
           ? process.env.NEXT_PUBLIC_EMAILJS_APPROVED_TEMPLATE_ID 
           : process.env.NEXT_PUBLIC_EMAILJS_DECLINED_TEMPLATE_ID;
 
+        console.log("EmailJS Debug:", {
+          serviceId: process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID,
+          templateId,
+          publicKey: process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY,
+          isApproved,
+          status
+        });
+
         if (templateId) {
           const typeLabel = booking.type === 'day-tour' ? 'Day Tour' : 'Overnight Stay';
           
