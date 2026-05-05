@@ -1,36 +1,27 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+cruzfarmresort-4v3x6qj3i-rceddees-projects.vercel.app
 
-## Getting Started
+Cruz's Farm Private Resort - Booking System 🌴
+A modern, full-stack resort booking and management system built for **Cruz's Farm Private Resort** located in Angat, Bulacan. This application provides a seamless experience for guests to explore the resort and submit reservation requests, while offering administrators a powerful dashboard to manage bookings in real-time.
 
-First, run the development server:
+✨ Key Features
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+ For Guests
+Beautiful UI/UX: A stunning, responsive landing page featuring smooth scroll animations, a masonry photo gallery with full-screen lightbox, and detailed amenity lists.
+Smart Booking Calendar: An interactive booking form powered by `react-day-picker`. It connects directly to the database to automatically disable dates that are already booked, preventing double-booking.
+Data Validation: Strict form validation using `zod` ensures all guest information (names, emails, phone numbers) is formatted correctly before submission.
+Automated Notifications: Guests receive beautiful, HTML-formatted confirmation and status update emails directly in their inbox.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+ For Administrators
+Secure Login: Protected admin route utilizing Firebase Authentication.
+Real-Time Dashboard: A live-updating control panel powered by Firestore `onSnapshot` listeners. New bookings appear instantly without refreshing the page.
+Status Management: One-click Approve/Decline actions that automatically trigger customized EmailJS notifications to the guest.
+Data Export: Built-in functionality to export all booking data to a cleanly formatted `.csv` file for external record-keeping.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+ 🛠️ Tech Stack
+Framework: Next.js 16 (App Router & Turbopack)
+Language: TypeScript
+Styling: CSS Modules & responsive modern layouts
+Database: Firebase Cloud Firestore (NoSQL)
+Authentication: Firebase Auth
+Email Service: EmailJS
+Components & Utilities: Lucide React (Icons), date-fns (Date formatting), file-saver (CSV Generation)
