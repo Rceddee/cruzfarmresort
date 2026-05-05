@@ -89,34 +89,31 @@ export default function AdminPage() {
       if (
         booking &&
         process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID &&
-        process.env.NEXT_PUBLIC_EMAILJS_STATUS_TEMPLATE_ID &&
         process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY
       ) {
         const isApproved = status === 'approved';
-        const typeLabel = booking.type === 'day-tour' ? 'Day Tour' : 'Overnight Stay';
-        
-        const headerHtml = isApproved 
-          ? '<div style="background:#2d6a4f;padding:24px;text-align:center;border-radius:8px 8px 0 0"><h1 style="color:white;margin:0">✅ Booking Approved!</h1></div>'
-          : '<div style="background:#991b1b;padding:24px;text-align:center;border-radius:8px 8px 0 0"><h1 style="color:white;margin:0">❌ Booking Declined</h1></div>';
+        const templateId = isApproved 
+          ? process.env.NEXT_PUBLIC_EMAILJS_APPROVED_TEMPLATE_ID 
+          : process.env.NEXT_PUBLIC_EMAILJS_DECLINED_TEMPLATE_ID;
 
-        await emailjs.send(
-          process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID,
-          process.env.NEXT_PUBLIC_EMAILJS_STATUS_TEMPLATE_ID,
-          {
-            headerHtml: headerHtml,
-            name: booking.name,
-            email: booking.email,
-            refNum: booking.ref,
-            checkIn: booking.checkIn,
-            checkOut: booking.checkOut,
-            guests: booking.guests,
-            type: typeLabel,
-            statusMessage: isApproved
-              ? 'Great news! Your booking at Cruz Farm Private Resort has been confirmed! 🌿'
-              : `Unfortunately, we are unable to accommodate your booking request for ${booking.checkIn} to ${booking.checkOut} (Ref: ${booking.ref}) at this time. This may be due to availability or capacity constraints. Please feel free to contact us to find an alternative date!`
-          },
-          process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY
-        ).catch(err => console.error('Status EmailJS failed:', err));
+        if (templateId) {
+          const typeLabel = booking.type === 'day-tour' ? 'Day Tour' : 'Overnight Stay';
+          
+          await emailjs.send(
+            process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID,
+            templateId,
+            {
+              name: booking.name,
+              email: booking.email,
+              refNum: booking.ref,
+              checkIn: booking.checkIn,
+              checkOut: booking.checkOut,
+              guests: booking.guests,
+              type: typeLabel
+            },
+            process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY
+          ).catch(err => console.error('Status EmailJS failed:', err));
+        }
       }
     } catch (err) {
       showToast('Error updating status.', 'error');
