@@ -10,6 +10,7 @@ import { db, auth } from '@/lib/firebase';
 import { collection, doc, updateDoc, deleteDoc, onSnapshot, query, orderBy } from 'firebase/firestore';
 import { signInWithEmailAndPassword, signOut, onAuthStateChanged } from 'firebase/auth';
 import { saveAs } from 'file-saver';
+import emailjs from '@emailjs/browser';
 
 interface Booking {
   ref: string;
@@ -82,6 +83,38 @@ export default function AdminPage() {
       await updateDoc(doc(db, 'bookings', ref), { status });
       if (selected?.ref === ref) setSelected({ ...selected, status });
       showToast(`Booking ${status} successfully.`);
+
+      // Send status email
+      const booking = bookings.find(b => b.ref === ref);
+      if (
+        booking &&
+        process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID &&
+        process.env.NEXT_PUBLIC_EMAILJS_STATUS_TEMPLATE_ID &&
+        process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY
+      ) {
+        const isApproved = status === 'approved';
+        const typeLabel = booking.type === 'day-tour' ? 'Day Tour' : 'Overnight Stay';
+        
+        await emailjs.send(
+          process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID,
+          process.env.NEXT_PUBLIC_EMAILJS_STATUS_TEMPLATE_ID,
+          {
+            name: booking.name,
+            email: booking.email,
+            refNum: booking.ref,
+            checkIn: booking.checkIn,
+            checkOut: booking.checkOut,
+            guests: booking.guests,
+            type: typeLabel,
+            statusColor: isApproved ? '#2d6a4f' : '#991b1b',
+            statusTitle: isApproved ? '✅ Booking Approved!' : '❌ Booking Declined',
+            statusMessage: isApproved
+              ? 'Great news! Your booking at Cruz Farm Private Resort has been confirmed! 🌿'
+              : `Unfortunately, we are unable to accommodate your booking request for ${booking.checkIn} to ${booking.checkOut} (Ref: ${booking.ref}) at this time. This may be due to availability or capacity constraints. Please feel free to contact us to find an alternative date!`
+          },
+          process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY
+        ).catch(err => console.error('Status EmailJS failed:', err));
+      }
     } catch (err) {
       showToast('Error updating status.', 'error');
     }
